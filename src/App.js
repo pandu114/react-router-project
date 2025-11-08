@@ -1,25 +1,58 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+// import NavBar from "./components/NavBar";
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+// import Contact from "./pages/Contact";
+import About from "./pages/About";
+import RootLayout from "./layout/RootLayout";
+import ContactLayout from "./layout/ContactLayout";
+import ContactInfo from "./components/ContactInfo";
+import ContactForm from "./components/ContactForm";
+import NotFound from "./components/NotFound";
+import JobsLayout from "./layout/JobsLayout";
+import Jobs, { jobsLoader } from "./pages/Jobs";
+import JobDetails, { jobDetailsLoader } from "./components/JobDetails";
+import Error from "./components/Error";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+const App = () => {
+  const router = createBrowserRouter(
+    createRoutesFromElements(
+      <Route path="/" element={<RootLayout />}>
+        <Route index element={<Home />} />
+        <Route path="products" element={<Products />} />
+        <Route path="about" element={<About />} />
+        <Route path="contact" element={<ContactLayout />}>
+          <Route path="info" element={<ContactInfo />} />
+          <Route path="form" element={<ContactForm />} />
+        </Route>
+        <Route path="jobs" element={<JobsLayout/>} errorElement={<Error/>}>
+         <Route index element={<Jobs />} loader={jobsLoader}/>
+         <Route path=":id" element={<JobDetails />} loader={jobDetailsLoader} />
+        </Route>
+        <Route path="*" element={<NotFound/>}/>
+      </Route>
+    )
   );
-}
+  return (
+    // <div>
+    //   <NavBar />
+    //   <div className="container">
+    //     <Routes>
+    //       <Route path="/" element={<Home />} />
+    //       <Route path="/products" element={<Products />} />
+    //       <Route path="/contact" element={<Contact />} />
+    //       <Route path="/about" element={<About />} />
+    //     </Routes>
+    //   </div>
+    // </div>
+    <RouterProvider router={router} />
+  );
+};
 
 export default App;
